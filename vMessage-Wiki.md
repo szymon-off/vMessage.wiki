@@ -1,4 +1,4 @@
-# vMessage Wiki
+## vMessage Wiki
 ## Usage
 - Configuration
 - Commands + Permissions
