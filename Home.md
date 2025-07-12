@@ -1,1 +1,6 @@
-Welcome to the vMessage wiki!
+## Usage
+- Configuration
+- Commands + Permissions
+## Integrations
+- LibertyBans
+- LuckPerms
