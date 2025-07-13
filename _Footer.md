@@ -1,1 +1,1 @@
-###### _DM `szymon.off` on discord for support_
+_DM `szymon.off` on discord for support_
