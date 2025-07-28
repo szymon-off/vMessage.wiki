@@ -14,3 +14,9 @@ vMessage provides several administrative commands for advanced usage and configu
 - `/vmessage help`  
   Displays the help message with available commands.  
   **Permission:** `vmessage.command.help`
+
+## Broadcast
+- `/broadcast <message>`  
+  Broadcasts a custom message on the network.  
+  **Permission**: `vmessage.command.broadcast`  
+  **Aliases**: `/bc`, `/bcast`, `/alert`, `/announce`
