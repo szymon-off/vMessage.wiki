@@ -20,7 +20,7 @@ vMessage provides several administrative commands for advanced usage and configu
 - `/broadcast <message>`  
   Broadcasts a custom message on the network.  
   **Permission**: `vmessage.command.broadcast`  
-  **Aliases**: `/bc`, `/bcast`, `/alert`, `/announce`
+  **Aliases**: `/bc`, `/bcast`
 
 # Silent Permissions
 - `vmessage.silent.join` - Prevents the join messages from being announced for the player's join
