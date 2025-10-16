@@ -25,6 +25,7 @@
 - `format.sender: "<b>(<#00ffff>You </#00ffff>→ <#00ffff>%receiver%</#00ffff>): </b>%message%"` - How the private message will look for the person sending it
 - `format.receiver: "<b>(<#00ffff>%sender% </#00ffff>→ <#00ffff>You</#00ffff>): </b>%message%"` - How the private message will look for the person receiving it
 - `enable-reply-command: true/false` - Whether the reply command will be registered
+- `allow-mini-message: true/false` - Whether players will be able to use mini message tags in their private messages.
 ## Custom LuckPerms meta
 - You may use this to add additional luckperms meta values
 - You can then use them in placeholder format like this: &custom_name& [AMPERSAND not PERCENT]
@@ -41,25 +42,22 @@ ServerAliases
   lobby1: "Lobby" # lobby1 will show up as just Lobby
   lobby2: "Lobby" # lobby2 will show up as just Lobby
 ```
+### Backup Config
+- This option is here for users upgrading from pre-1.8.0 vMessage versions to ensure their config won't get corrupted.
 ## config.yml
-```
-# vMessage Plugin Configuration File
-# This file must be updated to the latest version when updating the plugin
-# The latest version of this file can be found here: https://github.com/szymon-off/vMessage/blob/master/src/main/resources/config.yml
-# MiniMessage is supported for formatting
-# Placeholders are parsed before MiniMessage so you can use them in your format
-# If a placeholder is unavailable it will be replaced with an empty string
+```yaml
 messages:
   chat:
     enabled: true
+    
     # %player% - Player
     # %message% - Message
     # %server% - Player's Current Server
     # %prefix% - LuckPerms Prefix
     # %suffix% - LuckPerms Suffix
-    format: "%prefix% <b>%player%:</b> %message%" # Default: "%prefix% <b>%player%:</b> %message%"
-    # Whether to allow players to use MiniMessage in their messages
-    allow-minimessage: false # Default: false
+    format: <b>%player%:</b> <gray>%message%</gray>
+    allow-minimessage: false
+    
     # The message to send when a muted player tries to send a message
     # %player% - Player
     # %message% - Message
@@ -69,38 +67,47 @@ messages:
     # %reason% - Reason for muting
     # %end-date% - End date of the mute
     # %moderator% - Moderator who muted the player
-    muted-message: "<red>You are muted! You cannot send messages." # Default: "<red>You are muted! You cannot send messages."
+    muted-message: <red>You are muted! You cannot send messages%$#$#$.
+    
+    # Whether to allow players to use MiniMessage in their messages
+    allow-mini-message: false
   join:
     enabled: true
+    
     # %player% - Player
     # %server% - Player's Current Server
     # %prefix% - LuckPerms Prefix
     # %suffix% - LuckPerms Suffix
-    format: "<dark_gray>(<green>+<dark_gray>) <gray>%player%" # Default: "<dark_gray>(<green>+<dark_gray>) <gray>%player%"
+    format: <dark_gray>(<green>+<dark_gray>) <gray>%player%
   leave:
     enabled: true
+    
     # %player% - Player
     # %server% - Player's Last Server
     # %prefix% - LuckPerms Prefix
     # %suffix% - LuckPerms Suffix
-    format: "<dark_gray>(<red>-<dark_gray>) <gray>%player%" # Default: "<dark_gray>(<red>-<dark_gray>) <gray>%player%"
+    format: <dark_gray>(<red>-<dark_gray>) <gray>%player%
   change:
     enabled: true
+    
     # %player% - Player
     # %old_server% - Player's Previous Server
     # %new_server% - Player's New Server
     # %prefix% - LuckPerms Prefix
     # %suffix% - LuckPerms Suffix
-    format: "<dark_gray>(<gold>•<dark_gray>) <gray>%player% <dark_gray>(<gold>%old_server%→%new_server%<dark_gray>)" # Default: "<dark_gray>(<gold>•<dark_gray>) <gray>%player% <dark_gray>(<gold>%old_server%→%new_server%<dark_gray>)"
-
+    format: <dark_gray>(<gold>•<dark_gray>) <gray>%player% <dark_gray>(<gold>%old_server%→%new_server%<dark_gray>)
 commands:
-  # This command allows you to send a message as the server
-  broadcast: # /broadcast, /bcast, /bc
+  # /broadcast, /bcast, /bc
+  broadcast:
     enabled: true
+    
     # %message% - Message
-    format: "<bold><#00ffff>Server:<reset> %message%" # Default: "<bold><#00ffff>Server:<reset> %message%"
-  message: # /message, /msg, /whisper, /w
+    format: <bold><#00ffff>Server:<reset> %message%!!!
+  
+  # /message, /msg, /whisper, /w
+  message:
     enabled: true
+    
     # %sender% - Sender
     # %receiver% - Receiver
     # %message% - Message
@@ -110,27 +117,33 @@ commands:
     # %sender-suffix% - Sender's LuckPerms Suffix
     # %receiver-prefix% - Receiver's LuckPerms Prefix
     # %receiver-suffix% - Receiver's LuckPerms Suffix
+    # Custom meta placeholders are currently not supported for this option
     format:
-      sender: "<b>(<#00ffff>You </#00ffff>→ <#00ffff>%receiver%</#00ffff>): </b>%message%" # Default: "<b>(<#00ffff>You </#00ffff>→ <#00ffff>%reciver%</#00ffff>): </b>%message%"
-      # Placeholders are the same as in sender-format
-      receiver: "<b>(<#00ffff>%sender% </#00ffff>→ <#00ffff>You</#00ffff>): </b>%message%" # Default: "<b>(<#00ffff>%sender% </#00ffff>→ <#00ffff>You</#00ffff>): </b>%message%"
-    # Whether to allow players to use MiniMessage in their messages
-    allow-minimessage: false # Default: false
+      sender: '<b>(<#00ffff>You </#00ffff>→ <#00ffff>%receiver%</#00ffff>): </b>%message%??'
+      receiver: '<b>(<#00ffff>%sender% </#00ffff>→ <#00ffff>You</#00ffff>): </b>%message%??'
+    allow-minimessage: false
+    
     # Whether to enable the /reply command
     # It will reply to the last person who sent you a message
     enable-reply-command: true
+    
+    # Whether to allow players to use MiniMessage in their private messages
+    allow-mini-message: false
 
 # If you want to use additional LuckPerms meta values you can add them here
 # You can then use them in placeholder format like this: &custom_name& [AMPERSAND not PERCENT]
-LuckPermsMeta:
-# Example:
-#  custom_name: "meta_key"
-#  custom_name2: "meta_key2"
+luck-perms-meta: 
+  custom-name1: meta_key1 
+  custom-name2: meta_key2
 
 # If you want to display a different name for a server you can add it here
 # It will then be used in the messages above instead of the server's actual name
-ServerAliases:
-# Example:
-#  lobby1: "Lobby"
-#  lobby2: "Lobby"
+server-aliases:
+  lobby: Lobby
+  lobby1: Lobby
+  lobby2: Lobby
+
+# This option is here for safety when updating the plugin from an older version
+# WARNING: This will overwrite the previous backup (config.yml.bak)
+backup-config: false
 ```
