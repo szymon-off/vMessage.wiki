@@ -1,1 +1,1 @@
-_DM `szymon.off` on discord for support_
+_Create an [issue](https://github.com/szymon-off/vMessage/issues/new) or DM `szymon.off` on discord for support_
