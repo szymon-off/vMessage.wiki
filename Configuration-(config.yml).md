@@ -42,7 +42,7 @@ ServerAliases
   lobby1: "Lobby" # lobby1 will show up as just Lobby
   lobby2: "Lobby" # lobby2 will show up as just Lobby
 ```
-### Backup Config
+## Backup Config
 - This option is here for users upgrading from pre-1.8.0 vMessage versions to ensure their config won't get corrupted.
 ## config.yml
 ```yaml
