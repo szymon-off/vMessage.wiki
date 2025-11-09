@@ -2,7 +2,7 @@
 ### Chatting
 - `enabled: true/false` - Whether chat messages will be annouced globally on the proxy
 - `format: "%prefix% <b>%player%:</b> %message%"` - How the chat messages will look _(Placeholders supported)_
-- `allow-minimessage: true/false` - Whether players will be able to use mini message tags in their messages.
+- `allow-mini-message: true/false` - Whether players will be able to use mini message tags in their messages.
 - `muted-message: "<red>You are muted! You cannot send messages."` - The message to send when a muted player tries to send a message _(Placeholders supported, Mute Plugins integration)_
 ### Joining
 - `enabled: true/false` - Whether join messages will be annouced globally on the proxy
@@ -30,7 +30,7 @@
 - You may use this to add additional luckperms meta values
 - You can then use them in placeholder format like this: &custom_name& [AMPERSAND not PERCENT]
 ```
-LuckPermsMeta
+luck-perms-meta
   custom_name: "meta_key" # Use: &custom_name&
   custom_name2: "meta_key2" # Use: &custom_name2&
 ```
@@ -38,12 +38,12 @@ LuckPermsMeta
 ## Server Aliases
 - You may use this to make server names present more elegantly
 ```
-ServerAliases
+server-aliases
   lobby1: "Lobby" # lobby1 will show up as just Lobby
   lobby2: "Lobby" # lobby2 will show up as just Lobby
 ```
 ## Backup Config
-- This option is here for users upgrading from pre-1.8.0 vMessage versions to ensure their config won't get corrupted.
+- This option is here for users upgrading from pre-1.8 vMessage versions to ensure their config won't get corrupted.
 ## config.yml
 ```yaml
 messages:
@@ -56,7 +56,6 @@ messages:
     # %prefix% - LuckPerms Prefix
     # %suffix% - LuckPerms Suffix
     format: <b>%player%:</b> <gray>%message%</gray>
-    allow-minimessage: false
     
     # The message to send when a muted player tries to send a message
     # %player% - Player
@@ -67,7 +66,7 @@ messages:
     # %reason% - Reason for muting
     # %end-date% - End date of the mute
     # %moderator% - Moderator who muted the player
-    muted-message: <red>You are muted! You cannot send messages%$#$#$.
+    muted-message: <red>You are muted! You cannot send messages.
     
     # Whether to allow players to use MiniMessage in their messages
     allow-mini-message: false
