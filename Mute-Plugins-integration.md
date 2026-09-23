@@ -1,9 +1,1 @@
-vMessage integrates with LibertyBans for muting support
-
-## Currently supported mute plugins
-- LibertyBans
-- LiteBans 
-## Chat Messages
-- Muted players will be unable to send chat messages.
-- Upon trying to send a message they will recieve a customizable message that they are unable to do so. ([read more](https://github.com/szymon-off/vMessage/wiki/Configuration-(config.yml)#chatting))
-
+vMessage 2.0 has no mute plugin hooks. Muted players are covered in the [README](https://github.com/szymon-off/vMessage#muted-players) and under [`messages.chat.order`](Chat#messageschatorder).
