@@ -19,7 +19,7 @@ Settings that didn't exist in 1.x, like `messages.chat.order` and `settings.sile
 
 ## Placeholders
 
-In every format, `%name%` becomes `$name$` for the placeholders the format supports: `%player%`, `%sender%`, `%receiver%`, `%message%`, `%server%`, `%prefix%`, `%suffix%`, `%old_server%` and `%new_server%`. Your custom meta placeholders keep their `&name&` form. Anything else in `%percent%` signs is left alone, so PlaceholderAPI placeholders keep working.
+In every format, `%name%` becomes `$name$` for the placeholders the format supports: `%player%`, `%sender%`, `%receiver%`, `%message%`, `%server%`, `%prefix%`, `%suffix%`, `%old_server%` and `%new_server%`. Your custom meta placeholders keep their `&name&` form. Anything else in `%percent%` signs is left alone.
 
 Two formats change more than that:
 
