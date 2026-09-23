@@ -31,7 +31,7 @@ When vMessage handles the chat event, relative to other proxy plugins. Applies o
 
 vMessage skips any message another plugin has already denied, which is how a proxy-side mute stops chat. Keep your punishment plugin ahead of vMessage; with `LAST` that's normally the case. More on mutes in the [README](https://github.com/szymon-off/vMessage#muted-players).
 
-An unknown value logs a warning and falls back to `LAST`. `CUSTOM` is the exception: Velocity accepts it, so there's no warning, but vMessage then never handles chat at all.
+An unknown value logs a warning and falls back to `LAST`.
 
 ## `messages.chat.format`
 
